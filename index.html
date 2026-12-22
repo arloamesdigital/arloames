@@ -10,6 +10,7 @@
     /* Light mode defaults (WCAG AA/AAA compliant contrast) */
     :root {
       color-scheme: light dark;
+      --header-h: 5rem;        /* fallback before JS measures exact header height */
       --bg: #faf9f6;
       --surface: #ffffff;
       --text: #1c1c1a;
@@ -38,20 +39,13 @@
       box-sizing: border-box;
     }
 
-    /* Smooth scrolling + CSS-only sticky header clearance */
+    /* Smooth scrolling + dynamic sticky header clearance */
     html {
       scroll-behavior: smooth;
     }
 
     section[id] {
-      scroll-margin-top: 4.5rem;
-    }
-
-    /* Extra clearance on mobile when the sticky header wraps to two rows */
-    @media (max-width: 600px) {
-      section[id] {
-        scroll-margin-top: 6rem;
-      }
+      scroll-margin-top: calc(var(--header-h) + 0.75rem);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -425,5 +419,18 @@
       <p>Built with clean, semantic HTML and zero tracking scripts. Based in the Washington, D.C. metro area.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const header = document.querySelector('header');
+      const setHeaderHeight = () => {
+        if (header) {
+          document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+        }
+      };
+      setHeaderHeight();
+      window.addEventListener('resize', setHeaderHeight);
+    })();
+  </script>
 </body>
 </html>
