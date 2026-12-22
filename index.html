@@ -38,24 +38,19 @@
       box-sizing: border-box;
     }
 
-    /* Prevent anchor links from hiding behind the sticky header */
+    /* Smooth scrolling + CSS-only sticky header clearance */
     html {
-      scroll-padding-top: 5rem;
       scroll-behavior: smooth;
     }
 
     section[id] {
-      scroll-margin-top: 5rem;
+      scroll-margin-top: 4.5rem;
     }
 
     /* Extra clearance on mobile when the sticky header wraps to two rows */
     @media (max-width: 600px) {
-      html {
-        scroll-padding-top: 7.5rem;
-      }
-
       section[id] {
-        scroll-margin-top: 7.5rem;
+        scroll-margin-top: 6rem;
       }
     }
 
