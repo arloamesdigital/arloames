@@ -5,17 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arlo Ames — Web & Accessibility Studio</title>
   <meta name="description" content="Arlo Ames is a Washington, D.C.-area web strategy and digital accessibility studio helping non-profits, cultural institutions, and independent brands build fast, inclusive websites.">
+  
+  <!-- Humanist, accessibility-focused font (Braille Institute) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
   <style>
-    /* Clean, accessible defaults */
+    /* Light mode defaults (WCAG AA/AAA compliant contrast) */
     :root {
+      color-scheme: light dark;
       --bg: #faf9f6;
       --surface: #ffffff;
       --text: #1c1c1a;
       --muted: #52524e;
-      --accent: #1d4ed8;       /* Strong contrast on light background */
+      --accent: #1d4ed8;       /* Strong blue on light background */
       --accent-hover: #1e3a8a;
       --border: #d6d3cd;
-      --focus: #b45309;        /* Distinct high-visibility focus ring */
+      --focus: #b45309;        /* Distinct high-visibility amber focus ring */
+    }
+
+    /* Automatic Dark Mode adaptation */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141413;
+        --surface: #1e1e1c;
+        --text: #f2f1ed;
+        --muted: #b5b3aa;
+        --accent: #60a5fa;     /* High-contrast light blue on dark background */
+        --accent-hover: #93c5fd;
+        --border: #383834;
+        --focus: #fbbf24;      /* Bright amber focus ring for dark backgrounds */
+      }
     }
 
     *, *::before, *::after {
@@ -24,7 +45,7 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Atkinson Hyperlegible", "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
       font-size: 1.0625rem;
       line-height: 1.65;
       color: var(--text);
@@ -40,7 +61,7 @@
       color: var(--bg);
       padding: 0.65rem 1rem;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       border-radius: 4px;
       z-index: 1000;
     }
@@ -58,8 +79,9 @@
       border-radius: 2px;
     }
 
+    /* ~70 characters wide (roughly 42-45rem depending on font metrics) */
     .container {
-      max-width: 720px;
+      max-width: 70ch;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
@@ -96,7 +118,7 @@
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 400;
     }
 
     nav a:hover {
@@ -134,15 +156,16 @@
     .cta {
       display: inline-block;
       background-color: var(--accent);
-      color: #ffffff;
+      color: var(--bg);
       padding: 0.75rem 1.35rem;
       border-radius: 6px;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .cta:hover {
       background-color: var(--accent-hover);
+      color: var(--bg);
     }
 
     .card-grid {
