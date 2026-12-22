@@ -261,7 +261,6 @@
 
     .form-group input[type="text"],
     .form-group input[type="email"],
-    .form-group input[type="url"],
     .form-group textarea {
       width: 100%;
       font-family: Verdana, Geneva, sans-serif;
@@ -379,7 +378,6 @@
       </p>
 
       <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-        <!-- Paste your Web3Forms access key below -->
         <input type="hidden" name="access_key" value="09d26841-3856-4b33-9a16-2fe5b5d46527">
         <input type="hidden" name="subject" value="New inquiry from arloames.com">
 
@@ -398,7 +396,7 @@
 
         <div class="form-group">
           <label for="website">Website URL <span class="optional">(optional)</span></label>
-          <input type="url" id="website" name="website" placeholder="https://">
+          <input type="text" id="website" name="website" placeholder="example.com" inputmode="url" autocomplete="url">
         </div>
 
         <div class="form-group">
