@@ -215,17 +215,20 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 1.25rem;
+      font-family: Verdana, Geneva, sans-serif;
     }
 
     .card h3 {
       margin: 0 0 0.5rem;
       font-size: 1.1rem;
+      font-family: Verdana, Geneva, sans-serif;
     }
 
     .card p {
       margin: 0;
       font-size: 0.95rem;
       color: var(--muted);
+      font-family: Verdana, Geneva, sans-serif;
     }
 
     .notes-list {
@@ -376,61 +379,4 @@
       <h2 id="contact-heading">Get in Touch</h2>
       <p>
         Interested in a quick site teardown or want to talk through a project? Email
-        <a href="mailto:hello@arloames.com">hello@arloames.com</a>,
-        connect on <a href="https://www.linkedin.com/">LinkedIn</a>,
-        or send a note using the form below.
-      </p>
-
-      <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-        <input type="hidden" name="access_key" value="09d26841-3856-4b33-9a16-2fe5b5d46527">
-        <input type="hidden" name="subject" value="New inquiry from arloames.com">
-
-        <!-- Hidden honeypot spam filter (do not remove) -->
-        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-        <div class="form-group">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-
-        <div class="form-group">
-          <label for="website">Website URL <span class="optional">(optional)</span></label>
-          <input type="text" id="website" name="website" placeholder="example.com" inputmode="url" autocomplete="url">
-        </div>
-
-        <div class="form-group">
-          <label for="message">How can I help?</label>
-          <textarea id="message" name="message" required></textarea>
-        </div>
-
-        <button type="submit" class="cta">Send message</button>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p><strong>Arlo Ames — Web & Accessibility Studio</strong></p>
-      <p>Built with clean, semantic HTML and zero tracking scripts. Based in the Washington, D.C. metro area.</p>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const header = document.querySelector('header');
-      const setHeaderHeight = () => {
-        if (header) {
-          document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
-        }
-      };
-      setHeaderHeight();
-      window.addEventListener('resize', setHeaderHeight);
-    })();
-  </script>
-</body>
-</html>
+        <a href="mailto:hello@arloames.com">hello@arloames.
